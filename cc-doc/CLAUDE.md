@@ -72,6 +72,28 @@ When handling student-related content:
 4. If producing comments or reports, keep tone respectful and constructive.
 5. Avoid harsh, discriminatory, or overly absolute descriptions.
 
+## Skill usage policy
+
+The agent should use document-skills when they clearly improve the output, not on every task.
+
+Match task to approach:
+
+1. 简单文本任务（学生评语、家校短消息、教学反思草稿、试卷质量分析初稿）→ 直接在聊天里输出可复制文本，不调 skill。
+2. 正式 Word 文档（教案定稿、班级制度、评分标准正式版）→ 优先使用 `document-skills:docx`。
+3. 正式 PPT 课件（上课用的 slides、汇报 deck）→ 优先使用 `document-skills:pptx`，并附大纲与讲稿。
+4. 正式 Excel 工作表（成绩表、班级成绩分析、考勤表）→ 优先使用 `document-skills:xlsx`。
+5. 正式 PDF 处理（读教材、读扫描试卷、读对外文档）→ 优先使用 `document-skills:pdf`。
+6. 长篇文档改写润色（教学总结、对外发言稿、政策解读稿）→ 使用 `document-skills:doc-coauthoring`，需要简化时再用 `simplify`。
+7. 家校 / 校务沟通（家长通知、年级组通知、教师群消息）→ 必要时参考 `document-skills:internal-comms`。
+
+Constraints:
+
+- 不要自动生成 Word / PPT / Excel / PDF 文件，除非用户明确要求"生成 Word / PPT / Excel / 文件"。
+- 生成的文件统一放到 `outputs/`，建议文件名加日期或主题前缀。
+- 不要覆盖用户原始输入文件；如果用户上传了源文件，先复制到 `inputs/` 再处理。
+- 不要因为有 skill 就一定用 skill；skill 是工具，不是默认动作。
+- 任务不确定时，优先回退到聊天内输出 Markdown / 纯文本，等用户明确指示再调 skill。
+
 ## Document skills usage
 
 Use document-skills when helpful:
