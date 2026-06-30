@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Unified startup entry — see self-optimization-plan.md §4 P0-1.
+# All startup paths go through src/entrypoints/start.ts, which dispatches
+# between the full Ink CLI and the recovery readline REPL based on
+# CLAUDE_CODE_FORCE_RECOVERY_CLI. This keeps the bash wrapper, the npm
+# "start" script, and `bun run claude-haha` on a single canonical entry.
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+exec bun --env-file=.env ./src/entrypoints/start.ts "$@"
